@@ -1,0 +1,97 @@
+/* Reset */
+body, html, .z-window {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background-color: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 16px 12px;
+  box-sizing: border-box;
+}
+
+/* Logo section */
+.logo-section {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.logo-title {
+  font-weight: bold;
+  font-size: 14px;
+  color: #fff;
+}
+.logo-version {
+  font-size: 11px;
+  color: #9ca3af;
+  line-height: 1.2;
+}
+
+/* Menu */
+.menu {
+  flex: 1;
+}
+.menu-item {
+  display: block;
+  padding: 8px 12px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #9ca3af;
+  text-decoration: none;
+}
+.menu-item:hover {
+  background-color: #1f1f1f;
+  color: #fff;
+}
+.menu-item.active {
+  background-color: #635bff;
+  color: #fff;
+}
+
+/* Logout */
+.logout-btn {
+  display: block;
+  padding: 8px 12px;
+  margin-top: auto;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #9ca3af;
+  text-decoration: none;
+}
+.logout-btn:hover {
+  background-color: #1f1f1f;
+  color: #fff;
+}
+
+/* Main content */
+.main-content {
+  flex: 1;
+  background-color: #f3f4f6;
+  padding: 24px;
+  overflow-y: auto;   /* Cho phép cuộn dọc */
+  max-height: 100vh;  /* Giới hạn chiều cao theo viewport */
+  box-sizing: border-box;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+.content-box {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}

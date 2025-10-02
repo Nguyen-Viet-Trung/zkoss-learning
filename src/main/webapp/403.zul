@@ -1,0 +1,10 @@
+<zk xmlns="http://www.zkoss.org/2005/zul">
+    <window border="normal" closable="false" width="400px" title="Access Denied">
+        <vlayout style="text-align:center; padding:20px;">
+            <label value="🚫 Bạn không có quyền truy cập trang này."
+                   style="color:red; font-weight:bold; font-size:16px;"/>
+            <separator/>
+            <a href="/index.zul">⬅ Quay về trang chính</a>
+        </vlayout>
+    </window>
+</zk>

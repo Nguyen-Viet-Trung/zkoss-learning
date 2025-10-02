@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zk xmlns="http://www.zkoss.org/2005/zul">
+<?link rel="stylesheet" type="text/css" href="/css/sidebar.css"?>
+    <window border="none" apply="org.zkoss.bind.BindComposer" viewModel="@id(&apos;vm&apos;) @init(&apos;com.example.clockify.viewmodel.ProjectViewModel&apos;)" width="100%" height="100%">
+        <hlayout width="100%" height="100%"><!-- SIDEBAR -->
+            <include src="/sidebar.zul" mode="defer" /><!-- MAIN CONTENT -->
+            <vlayout sclass="main-content" vflex="1" hflex="1">
+                <label value="Project Management" sclass="page-title"/>
+                <separator/>
+                <div sclass="content-box" vflex="1" hflex="1" style="overflow-x:auto; overflow-y:auto"><!-- Header -->
+                    <vlayout width="100%" spacing="8px"><!-- Tiêu đề -->
+                        <label value="📂 Quản lý Project" style="font-size:18px; font-weight:600"/>
+                        <separator/><!-- Thanh tìm kiếm + nút hành động -->
+                        <hlayout spacing="8px" width="100%" style="align-items:center">
+                            <textbox placeholder="🔍 Tìm theo tên" value="@bind(vm.searchKeyword)" width="220px"/>
+                            <button label="Tìm" onClick="@command(&apos;search&apos;)"/>
+                            <separator orient="vertical"/>
+                            <button label="Thêm" onClick="@command(&apos;openAddProject&apos;)"/>
+                            <button label="Sửa" disabled="@load(empty vm.selectedProject)" onClick="@command(&apos;openEditProject&apos;)"/>
+                            <button label="Xoá" disabled="@load(empty vm.selectedProject)" onClick="@command(&apos;deleteProject&apos;)"/>
+                        </hlayout>
+                        <separator/>
+                    </vlayout>
+                    <separator/><!-- Project list -->
+                    <listbox model="@load(vm.projects)" selectedItem="@bind(vm.selectedProject)" width="max-content" sclass="custom-listbox">
+                        <listhead>
+                            <listheader label="ID" width="60px"/>
+                            <listheader label="Tên project" width="280px"/>
+                            <listheader label="Mô tả" width="300px"/>
+                            <listheader label="Active" width="80px"/>
+                            <listheader label="Tạo lúc" width="160px"/>
+                            <listheader label="Cập nhật" width="160px"/>
+                        </listhead>
+                        <template name="model" var="each">
+                            <listitem>
+                                <listcell label="@load(each.id)"/>
+                                <listcell label="@load(each.name)"/>
+                                <listcell label="@load(each.description)"/>
+                                <listcell>
+                                    <checkbox checked="@load(each.isActive)" disabled="true"/>
+                                </listcell>
+                                <listcell label="@load(vm.dateToString(each.createdAt))"/>
+                                <listcell label="@load(vm.dateToString(each.updatedAt))"/>
+                            </listitem>
+                        </template>
+                    </listbox><!-- Pagination -->
+                    <paging pageSize="@load(vm.pageSize)" totalSize="@load(vm.totalElements)" activePage="@bind(vm.activePage)" onPaging="@command(&apos;onPaging&apos;, event=event)"/>
+                </div><!-- Modal Project Form -->
+                <window title="Project Form" width="600px" border="normal" closable="true" visible="@bind(vm.showProjectForm)" mode="modal">
+                    <vlayout style="padding:16px" spacing="12px">
+                        <hlayout style="align-items:center" spacing="8px">
+                            <label value="Tên project" width="120px"/>
+                            <textbox value="@bind(vm.editingProject.name)" width="420px"/>
+                        </hlayout>
+                        <hlayout style="align-items:flex-start" spacing="8px">
+                            <label value="Mô tả" width="120px"/>
+                            <textbox value="@bind(vm.editingProject.description)" multiline="true" rows="6" width="420px"/>
+                        </hlayout>
+                        <hlayout style="align-items:center" spacing="8px">
+                            <label value="Active" width="120px"/>
+                            <checkbox checked="@bind(vm.editingProject.isActive)"/>
+                        </hlayout>
+                        <hlayout style="justify-content:flex-end" spacing="10px">
+                            <button label="Lưu" onClick="@command(&apos;saveProject&apos;)"/>
+                            <button label="Huỷ" onClick="@command(&apos;cancelForm&apos;)"/>
+                        </hlayout>
+                    </vlayout>
+                </window>
+            </vlayout>
+        </hlayout>
+    </window>
+</zk>

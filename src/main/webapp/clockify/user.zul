@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zk xmlns="http://www.zkoss.org/2005/zul">
+<?link rel="stylesheet" type="text/css" href="/css/sidebar.css"?>
+    <window border="none" apply="org.zkoss.bind.BindComposer" viewModel="@id(&apos;vm&apos;) @init(&apos;com.example.clockify.viewmodel.UserViewModel&apos;)" width="100%" height="100%">
+        <hlayout width="100%" height="100%"><!-- SIDEBAR -->
+            <include src="/sidebar.zul" mode="defer"/><!-- MAIN CONTENT -->
+            <vlayout sclass="main-content">
+                <label value="User Management" sclass="page-title"/>
+                <separator/>
+                <div sclass="content-box"><!-- Bảng danh sách user -->
+                    <listbox model="@bind(vm.users)" selectedItem="@bind(vm.selectedUser)" height="300px" width="100%" mold="paging" pageSize="10" autopaging="true">
+                        <listhead>
+                            <listheader label="ID" width="50px"/>
+                            <listheader label="Họ &amp; Tên"/>
+                            <listheader label="Email"/>
+                            <listheader label="Vai trò"/>
+                        </listhead>
+                        <template name="model">
+                            <listitem>
+                                <listcell label="@load(each.id)"/>
+                                <listcell label="@load(each.fullName)"/>
+                                <listcell label="@load(each.email)"/>
+                                <listcell label="@load(each.role)"/>
+                            </listitem>
+                        </template>
+                    </listbox>
+                    <separator/><!-- Nút thao tác -->
+                    <hlayout spacing="10px">
+                        <button label="➕ Thêm User" onClick="@command(&apos;openAddUser&apos;)"/>
+                        <button label="✏️ Sửa User" onClick="@command(&apos;openEditUser&apos;)" disabled="@load(empty vm.selectedUser)"/>
+                        <button label="🗑️ Xóa User" onClick="@command(&apos;deleteUser&apos;)" disabled="@load(empty vm.selectedUser)"/>
+                    </hlayout><!-- Form nhập -->
+                    <vlayout visible="@bind(vm.showUserForm)" spacing="5px" style="border:1px solid #ccc; padding:10px; margin-top:10px;">
+                        <grid width="100%">
+                            <rows>
+                                <row>
+                                    <label value="Họ &amp; Tên:"/>
+                                    <textbox value="@bind(vm.editingUser.fullName)" width="250px"/>
+                                </row>
+                                <row>
+                                    <label value="Email:"/>
+                                    <textbox value="@bind(vm.editingUser.email)" width="250px"/>
+                                </row>
+                                <row>
+                                    <label value="Mật khẩu:"/>
+                                    <textbox type="password" value="@bind(vm.editingUser.passwordHash)" width="250px"/>
+                                </row>
+                                <row>
+                                    <label value="Vai trò:"/>
+                                    <combobox value="@bind(vm.editingUser.role)" readonly="true" width="150px">
+                                        <comboitem label="ADMIN" value="ADMIN"/>
+                                        <comboitem label="EMPLOYEE" value="EMPLOYEE"/>
+                                    </combobox>
+                                </row>
+                            </rows>
+                        </grid>
+                        <hlayout spacing="10px">
+                            <button label="💾 Lưu User" onClick="@command(&apos;saveUser&apos;)"/>
+                            <button label="❌ Hủy" onClick="@command(&apos;cancelForm&apos;)"/>
+                        </hlayout>
+                    </vlayout>
+                </div>
+            </vlayout>
+        </hlayout>
+    </window>
+</zk>

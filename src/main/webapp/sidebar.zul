@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zk xmlns="http://www.zkoss.org/2005/zul">
+    <vlayout sclass="sidebar">
+        <!-- Logo -->
+        <hlayout sclass="logo-section">
+            <image src="/images/logo.jpg" width="40px" height="40px"/>
+            <vlayout>
+                <label value="STARACK" sclass="logo-title"/>
+                <label value="Version V1.2" sclass="logo-version"/>
+            </vlayout>
+        </hlayout>
+
+        <!-- Menu -->
+        <vlayout sclass="menu">
+            <a href="/clockify/time_entries.zul" sclass="menu-item">⏱ Time Entries</a>
+            <a href="/clockify/project.zul" sclass="menu-item" visible="@load(vm.admin)">📂 Project Management</a>
+            <a href="/clockify/admin_time_entries.zul" visible="@load(vm.admin)" sclass="menu-item">🔑 Admin - All Time Entries</a>
+            <a href="/clockify/user.zul" visible="@load(vm.admin)" sclass="menu-item">👥 User Management</a>
+        </vlayout>
+
+        <!-- Logout -->
+        <a label="Logout" onClick="@command('logout')" sclass="logout-btn">⏻ Logout</a>
+    </vlayout>
+</zk>

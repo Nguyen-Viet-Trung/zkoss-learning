@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zk xmlns="http://www.zkoss.org/2005/zul">
+<?link rel="stylesheet" type="text/css" href="/css/sidebar.css"?>
+    <window border="none" apply="org.zkoss.bind.BindComposer" viewModel="@id(&apos;vm&apos;) @init(&apos;com.example.clockify.viewmodel.TimeEntryViewModel&apos;)" width="100%" height="100%">
+        <hlayout width="100%" height="100%"><!-- SIDEBAR -->
+            <include src="/sidebar.zul" mode="defer"/><!-- MAIN CONTENT -->
+            <vlayout sclass="main-content">
+                <label value="Time Entries" sclass="page-title"/>
+                <separator/>
+                <div sclass="content-box"><!-- Header -->
+                    <vlayout width="100%" spacing="8px"><!-- Tiêu đề -->
+                        <label value="Ghi chép thời gian" sclass="header-title"/>
+                        <hlayout spacing="6px">
+                            <button label="Thêm" onClick="@command(&apos;openAdd&apos;)" sclass="action-btn"/>
+                            <button label="Sửa" disabled="@load(empty vm.selectedTimeEntry)" onClick="@command(&apos;openEdit&apos;)" sclass="action-btn"/>
+                            <button label="Xoá" disabled="@load(empty vm.selectedTimeEntry)" onClick="@command(&apos;deleteTimeEntry&apos;)" sclass="action-btn"/>
+                        </hlayout>
+                    </vlayout>
+                    <separator/><!-- Listbox -->
+                    <div style="overflow-x:auto; width:100%; border:1px solid #ddd; border-radius:4px;">
+                        <listbox model="@load(vm.timeEntries)" selectedItem="@bind(vm.selectedTimeEntry)" width="900px" sclass="custom-listbox">
+                            <listhead>
+                                <listheader label="ID" width="60px"/>
+                                <listheader label="User" width="180px"/>
+                                <listheader label="Project" width="220px"/>
+                                <listheader label="Work Date" width="120px"/>
+                                <listheader label="Start" width="160px"/>
+                                <listheader label="End" width="160px"/>
+                                <listheader label="Duration (min)" width="120px"/>
+                                <listheader label="Mô tả" width="300px"/>
+                            </listhead>
+                            <template name="model" var="each">
+                                <listitem>
+                                    <listcell label="@load(vm.display(each.id))"/>
+                                    <listcell label="@load(vm.displayUser(each.user))"/>
+                                    <listcell label="@load(vm.displayProject(each.project))"/>
+                                    <listcell label="@load(vm.display(each.workDate))"/>
+                                    <listcell label="@load(vm.display(each.startTime))"/>
+                                    <listcell label="@load(vm.display(each.endTime))"/>
+                                    <listcell label="@load(vm.display(each.durationMinutes))"/>
+                                    <listcell label="@load(vm.display(each.description))"/>
+                                </listitem>
+                            </template>
+                        </listbox>
+                    </div><!-- Paging bar -->
+                    <paging id="pg" pageSize="@load(vm.pageSize)" totalSize="@load(vm.totalElements)" activePage="@bind(vm.activePage)" onPaging="@command(&apos;loadPage&apos;)" detailed="true"/><!-- Modal Form -->
+                    <window title="Time Entry Form" width="720px" border="normal" closable="true" visible="@bind(vm.showTimeEntryForm)" mode="modal">
+                        <vlayout style="padding:12px" spacing="8px"><!-- Project -->
+                            <hbox>
+                                <label value="Project" width="120px"/>
+                                <combobox model="@load(vm.projects)" selectedItem="@bind(vm.editingTimeEntry.project)" autodrop="true" width="520px">
+                                    <template name="model" var="p">
+                                        <comboitem label="@load(p.name)" value="@load(p)"/>
+                                    </template>
+                                </combobox>
+                            </hbox><!-- Work Date -->
+                            <hbox>
+                                <label value="Work date" width="120px"/>
+                                <datebox value="@bind(vm.uiWorkDate)" format="yyyy-MM-dd" width="200px"/>
+                            </hbox><!-- Start -->
+                            <hbox>
+                                <label value="Start time" width="120px"/>
+                                <datebox value="@bind(vm.uiStartDateTime)" format="yyyy-MM-dd" width="200px"/>
+                                <timebox value="@bind(vm.uiStartDateTime)" format="HH:mm" width="120px"/>
+                            </hbox><!-- End -->
+                            <hbox>
+                                <label value="End time" width="120px"/>
+                                <datebox value="@bind(vm.uiEndDateTime)" format="yyyy-MM-dd" width="200px"/>
+                                <timebox value="@bind(vm.uiEndDateTime)" format="HH:mm" width="120px"/>
+                            </hbox><!-- Desc -->
+                            <hbox>
+                                <label value="Mô tả" width="120px"/>
+                                <textbox value="@bind(vm.editingTimeEntry.description)" multiline="true" rows="6" width="520px"/>
+                            </hbox><!-- Actions -->
+                            <hlayout style="justify-content:flex-end; align-items:center" spacing="8px">
+                                <button label="Lưu" onClick="@command(&apos;saveTimeEntry&apos;)"/>
+                                <button label="Huỷ" onClick="@command(&apos;cancelForm&apos;)"/>
+                            </hlayout>
+                        </vlayout>
+                    </window>
+                </div>
+            </vlayout>
+        </hlayout>
+    </window>
+</zk>

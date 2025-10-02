@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zk xmlns="http://www.zkoss.org/2005/zul"
+    xmlns:h="http://www.zkoss.org/2005/zk/html">
+
+    <?link rel="stylesheet" type="text/css" href="/css/login.css"?>
+
+    <window border="none" width="100%" height="100%"
+        viewModel="@id('vm') @init('com.example.clockify.viewmodel.LoginViewModel')"
+        style="background:#fff; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;">
+
+        <!-- Background Blur Effect -->
+        <div sclass="background-blur"/>
+
+        <!-- Card chính -->
+        <vlayout width="380px" height="350px" sclass="login-card" spacing="16px"
+            style="padding:32px; border-radius:12px; background:white; box-shadow:0 6px 16px rgba(0,0,0,0.15); z-index:1; position:relative;">
+            
+            <!-- Logo / Title -->
+            <vlayout spacing="6px" style="display:flex; flex-direction:column; align-items:center;">
+                <label value="Clockify App" sclass="app-title"/>
+                <label value="Đăng nhập để tiếp tục" sclass="subtitle"/>
+            </vlayout>
+
+            <!-- Error message -->
+            <label id="message" sclass="error-msg" value="@load(vm.errorMessage)"
+                visible="@load(not empty vm.errorMessage)"/>
+
+            <!-- Form đăng nhập -->
+            <vlayout spacing="12px">
+                <textbox id="account" placeholder="Tên đăng nhập" sclass="input" width="100%"
+                         value="@bind(vm.account)"/>
+                <textbox id="password" type="password" placeholder="Mật khẩu" sclass="input" width="100%"
+                         value="@bind(vm.password)"/>
+
+                <hlayout spacing="8px" style="justify-content:space-between; align-items:center;">
+                    <checkbox label="Ghi nhớ đăng nhập" id="remember-me"/>
+                    <a href="#" sclass="forgot-link">Quên mật khẩu?</a>
+                </hlayout>
+
+                <button id="login" label="Đăng nhập" sclass="btn-login" width="100%"
+                        onClick="@command('login')"/>
+            </vlayout>
+
+            <!-- Thông tin test account -->
+            <label value="(Use account='admin' and password='123456' to login)"
+                   sclass="test-info" style="font-size:12px; color:#888; text-align:center;"/>
+        </vlayout>
+    </window>
+</zk>

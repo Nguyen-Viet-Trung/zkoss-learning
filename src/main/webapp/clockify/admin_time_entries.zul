@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zk xmlns="http://www.zkoss.org/2005/zul">
+<?link rel="stylesheet" type="text/css" href="/css/sidebar.css"?>
+<?link rel="stylesheet" type="text/css" href="/css/time_entries.css"?>
+    <window border="none" apply="org.zkoss.bind.BindComposer" viewModel="@id(&apos;vm&apos;) @init(&apos;com.example.clockify.viewmodel.AdminTimeEntryViewModel&apos;)" width="100%" height="100%" sclass="root-window">
+        <hlayout width="100%" height="100%"><!-- SIDEBAR -->
+            <include src="/sidebar.zul" mode="defer"/><!-- MAIN CONTENT -->
+            <vlayout sclass="main-content" vflex="1" hflex="1">
+                <label value="Admin - Time Entries" sclass="page-title"/>
+                <separator/>
+                <div sclass="content-box" vflex="1" hflex="1" style="overflow:auto"><!-- Filter -->
+                    <hlayout spacing="8px" style="align-items:center">
+                        <label value="Filter by User:"/>
+                        <combobox model="@load(vm.users)" selectedItem="@bind(vm.selectedUser)" autodrop="true" onChange="@command(&apos;loadPage&apos;)" width="240px">
+                            <template name="model" var="u">
+                                <comboitem label="@load(u.fullName)" value="@load(u)"/>
+                            </template>
+                        </combobox>
+                        <button label="Clear Filter" onClick="@command(&apos;loadPage&apos;)" onClick2="@global-command(&apos;clearFilter&apos;)"/>
+                    </hlayout>
+                    <separator/><!-- Table -->
+                    <listbox model="@load(vm.timeEntries)" vflex="1" hflex="1" sclass="custom-listbox">
+                        <listhead>
+                            <listheader label="ID" width="60px"/>
+                            <listheader label="User" width="180px"/>
+                            <listheader label="Project" width="220px"/>
+                            <listheader label="Work Date" width="120px"/>
+                            <listheader label="Start" width="160px"/>
+                            <listheader label="End" width="160px"/>
+                            <listheader label="Duration (min)" width="120px"/>
+                            <listheader label="Mô tả" width="300px"/>
+                        </listhead>
+                        <template name="model" var="each">
+                            <listitem>
+                                <listcell label="@load(vm.display(each.id))"/>
+                                <listcell label="@load(vm.displayUser(each.user))"/>
+                                <listcell label="@load(each.project.name)"/>
+                                <listcell label="@load(vm.display(each.workDate))"/>
+                                <listcell label="@load(vm.display(each.startTime))"/>
+                                <listcell label="@load(vm.display(each.endTime))"/>
+                                <listcell label="@load(vm.display(each.durationMinutes))"/>
+                                <listcell label="@load(vm.display(each.description))"/>
+                            </listitem>
+                        </template>
+                    </listbox><!-- Paging -->
+                    <paging id="pg" pageSize="@load(vm.pageSize)" totalSize="@load(vm.totalElements)" activePage="@bind(vm.activePage)" onPaging="@command(&apos;loadPage&apos;)" detailed="true"/>
+                </div>
+            </vlayout>
+        </hlayout>
+    </window>
+</zk>
